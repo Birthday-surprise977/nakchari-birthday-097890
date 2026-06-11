@@ -98,14 +98,7 @@ One day we’ll come back and replace this question mark with a real picture we�
   <span>❤️</span>
 </div>
 
-<script>
-document.addEventListener("click", function () {
-    const music = document.getElementById("bg-music");
-    if (music) {
-        music.play();
-    }
-}, { once: true });
-</script>
+
 
 <script>
 const observer = new IntersectionObserver((entries) => {
@@ -150,29 +143,34 @@ observer.observe(document.querySelector(".final-message"));
 });
 </script>
 
+
+
+
+<audio id="bgMusic" loop>
+  <source src="music/bairan.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 window.addEventListener("load", () => {
 
   const music = document.getElementById("bgMusic");
+  if(!music) return;
 
+  // restore time (smooth continuation)
   const savedTime = localStorage.getItem("musicTime");
-
   if(savedTime){
     music.currentTime = parseFloat(savedTime);
   }
 
-  music.play().catch(() => {
-    document.addEventListener("click", () => {
-      music.play();
-    }, { once:true });
-  });
+  // start music on first interaction
+  const playMusic = () => {
+    music.play();
+  };
+
+  document.addEventListener("click", playMusic, { once:true });
 
 });
 </script>
-
-<audio id="bgMusic" loop>
-    <source src="music/bairan.mp3" type="audio/mpeg">
-</audio>
 
 
 
